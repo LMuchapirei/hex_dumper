@@ -8,8 +8,11 @@ fn main() {
 
     let mut contents = Vec::new();
     file.read_to_end(&mut contents).expect("Failed to read file");
-    for byte in &contents {
-        print!("{:02X} ",byte);
+    for (i,chunk) in contents.chunks(16).enumerate(){
+       print!("{:08X}  ",i*16);
+       for byte in chunk {
+          print!("{:02X} ",byte);
+       }
+       println!();
     }
-    println!("");
 }
