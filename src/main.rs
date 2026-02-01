@@ -13,6 +13,9 @@ fn main() {
        for byte in chunk {
           print!("{:02X} ",byte);
        }
+       for _ in 0..(16-chunk.len()) {
+           print!("   ");
+       }
        for byte in chunk {
            if *byte >= 32 && *byte <= 126 {
               print!("{}",*byte as char);
